@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Laboratorio14 IDWEB</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; padding: 18px; background:#f6f8fa; color:#111; }
+    h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    .card { background:white; padding:12px; border-radius:8px; box-shadow:0 1px 4px rgba(0,0,0,0.06); margin-bottom:12px; }
+    button { margin:6px 4px 6px 0; padding:8px 10px; border-radius:6px; border:1px solid #ddd; cursor:pointer; }
+    input[type="number"], input[type="text"]{ padding:6px; margin-right:6px; border-radius:6px; border:1px solid #ccc; }
+    pre { background:#f3f4f6; padding:8px; border-radius:6px; overflow:auto; }
+    .out { white-space:pre-wrap; font-family:monospace; }
+  </style>
+</head>
+<body>
+  <h1>Laboratorio 14</h1>
+
+  <div class="card" id="ej3">
+    <strong>3. Redondeo de precios</strong>
+    <div>
+      <input id="precioInput" type="number" step="0.01" value="12.49">
+      <button onclick="ej3_redondeos()">Mostrar redondeos</button>
+    </div>
+    <div class="out" id="out3"></div>
+  </div>
+
+  <div class="card" id="ej4">
+    <strong>4. Número aleatorio en rango</strong>
+    <div>
+      min: <input id="minR" type="number" value="1"> max: <input id="maxR" type="number" value="10">
+      <button onclick="ej4_random()">Generar</button>
+    </div>
+    <div class="out" id="out4"></div>
+  </div>
+
+  <div class="card" id="ej5">
+    <strong>5. Lanzamiento de dos dados</strong>
+    <div><button onclick="ej5_dados()">Lanzar 2 dados</button></div>
+    <div class="out" id="out5"></div>
+  </div>
+
+  <div class="card" id="ej6">
+    <strong>6. Potencias y raíces</strong>
+    <div>
+      <input id="numPow" type="number" value="9">
+      <button onclick="ej6_potencias()">Calcular</button>
+    </div>
+    <div class="out" id="out6"></div>
+  </div>
+
+  <div class="card" id="ej7">
+    <strong>7. Grados a Radianes, seno y coseno</strong>
+    <div>
+      grados: <input id="gradosInput" type="number" value="45">
+      <button onclick="ej7_gradosARadianes()">grados a radianes</button>
+      radianes: <input id="radianesInput" type="number" value="0.785398">
+      <button onclick="ej7_radianesAGrados()">radianes a grados</button>
+    </div>
+    <div class="out" id="out7"></div>
+  </div>
+
+  <div class="card" id="ej8">
+    <strong>8. Generar contraseña numérica (6 dígitos)</strong>
+    <div><button onclick="ej8_password()">Generar contraseña</button></div>
+    <div class="out" id="out8"></div>
+  </div>
+
+  <div class="card" id="ej9">
+    <strong>9. Distancia entre dos puntos y sumas al origen</strong>
+    <div>
+      x1: <input id="x1" type="number" value="1"> y1: <input id="y1" type="number" value="2">
+      x2: <input id="x2" type="number" value="4"> y2: <input id="y2" type="number" value="6">
+      <button onclick="ej9_distancias()">Calcular</button>
+    </div>
+    <div class="out" id="out9"></div>
+  </div>
+
+  <div class="card" id="ej10">
+    <strong>10. Normalización de calificaciones (0–1)</strong>
+    <div>
+      Notas (coma separadas): <input id="notasInput" type="text" value="10,15,20,8">
+      <button onclick="ej10_normalizar()">Normalizar</button>
+    </div>
+    <div class="out" id="out10"></div>
+  </div>
+
+  <div class="card" id="ej11">
+    <strong>11–12. Clase Producto</strong>
+    <div>
+      Nombre: <input id="pNombre" value="Camiseta">
+      Precio: <input id="pPrecio" value="120.5">
+      Stock: <input id="pStock" type="number" value="10">
+      <button onclick="ej11_crearProducto()">Crear Producto</button>
+      <button onclick="ej11_vender()">Vender 3</button>
+      <button onclick="ej11_setPrecioString()">Set precio '200.75' (string)</button>
+    </div>
+    <div class="out" id="out11"></div>
+  </div>
+
+  <div class="card" id="ej13">
+    <strong>13. Herencia -figura</strong>
+    <div><button onclick="ej13_areas()">Mostrar áreas y perímetros</button></div>
+    <div class="out" id="out13"></div>
+  </div>
+
+  <div class="card" id="ej14_15">
+    <strong>14–15. Usuario, Cliente, Administrador</strong>
+    <div><button onclick="ej14_15_demo()">Crear lista de usuarios y mostrarInfo()</button></div>
+    <div class="out" id="out14"></div>
+  </div>
+
+  <div class="card" id="ej16">
+    <strong>16. Empleado - Programador - ProgramadorSenior</strong>
+    <div><button onclick="ej16_demo()">Ver sueldos</button></div>
+    <div class="out" id="out16"></div>
+  </div>
+
+  <div class="card" id="ej17">
+    <strong>17. Cuenta, CuentaAhorro, CuentaCorriente</strong>
+    <div><button onclick="ej17_demo()">Probar cuentas</button></div>
+    <div class="out" id="out17"></div>
+  </div>
+
+  <div class="card" id="ej18">
+    <strong>18. Carrito</strong>
+    <div><button onclick="ej18_demo()">Agregar productos y mostrar resumen</button></div>
+    <div class="out" id="out18"></div>
+  </div>
+
+  <div class="card" id="ej19">
+    <strong>19. Notificaciones</strong>
+    <div><button onclick="ej19_demo()">Enviar lista de notificaciones</button></div>
+    <div class="out" id="out19"></div>
+
+<script>
+function writeOut(id, text){
+  document.getElementById(id).textContent = text;
+}
+
+/* 3. Redondeos */
+function ej3_redondeos(){
+  const p = Number(document.getElementById('precioInput').value);
+  const haciaAbajo = Math.floor(p);
+  const haciaArriba = Math.ceil(p);
+  const normal = Math.round(p);
+  writeOut('out3', `Precio ingresado: ${p}\nRedondeo hacia abajo: ${haciaAbajo}\nRedondeo hacia arriba: ${haciaArriba}\nRedondeo normal: ${normal}`);
+}
+
+/* 4. numeroAleatorio(min,max) inclusivo */
+function numeroAleatorio(min, max){
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+function ej4_random(){
+  const min = Number(document.getElementById('minR').value);
+  const max = Number(document.getElementById('maxR').value);
+  writeOut('out4', `Aleatorio entre ${min} y ${max}: ${numeroAleatorio(min,max)}`);
+}
+
+/* 5. Dados (reutiliza numeroAleatorio) */
+function ej5_dados(){
+  const d1 = numeroAleatorio(1,6);
+  const d2 = numeroAleatorio(1,6);
+  writeOut('out5', `Dado 1: ${d1}\nDado 2: ${d2}\nSuma: ${d1 + d2}`);
+}
+
+/* 6. Potencias y raíz */
+function ej6_potencias(){
+  const n = Number(document.getElementById('numPow').value);
+  const cuadrado = Math.pow(n,2);
+  const cubo = Math.pow(n,3);
+  const raiz = Math.sqrt(n);
+  writeOut('out6', `Número: ${n}\nCuadrado: ${cuadrado}\nCubo: ${cubo}\nRaíz cuadrada: ${raiz}`);
+}
+
+/* 7. Grados/radianes */
+function gradosARadianes(grados){ return grados * (Math.PI / 180); }
+function radianesAGrados(r){ return r * (180 / Math.PI); }
+function ej7_gradosARadianes(){
+  const g = Number(document.getElementById('gradosInput').value);
+  const r = gradosARadianes(g);
+  writeOut('out7', `Grados: ${g}\nRadianes: ${r}\nSin: ${Math.sin(r)}\nCos: ${Math.cos(r)}`);
+}
+function ej7_radianesAGrados(){
+  const r = Number(document.getElementById('radianesInput').value);
+  const g = radianesAGrados(r);
+  writeOut('out7', `Radianes: ${r}\nGrados: ${g}`);
+}
+
+/* 8. Contraseña numérica 6 dígitos */
+function ej8_password(){
+  let pass = '';
+  for(let i=0;i<6;i++){
+    pass += String(numeroAleatorio(0,9));
+  }
+  writeOut('out8', `Contraseña numérica (6 dígitos): ${pass}`);
+}
+
+/* 9. Distancias */
+function ej9_distancias(){
+  const x1 = Number(document.getElementById('x1').value);
+  const y1 = Number(document.getElementById('y1').value);
+  const x2 = Number(document.getElementById('x2').value);
+  const y2 = Number(document.getElementById('y2').value);
+  const dx = x2 - x1, dy = y2 - y1;
+  const distancia = Math.hypot(dx, dy);
+  const d1_origen = Math.hypot(x1, y1);
+  const d2_origen = Math.hypot(x2, y2);
+  writeOut('out9', `Distancia entre puntos: ${distancia}\nDistancia (p1 → origen): ${d1_origen}\nDistancia (p2 → origen): ${d2_origen}\nSuma distancias al origen: ${d1_origen + d2_origen}`);
+}
+
+/* 10. Normalizar calificaciones */
+function ej10_normalizar(){
+  const raw = document.getElementById('notasInput').value;
+  const arr = raw.split(',').map(s => Number(s.trim())).filter(n => !Number.isNaN(n));
+  if(arr.length === 0){ writeOut('out10','No hay notas válidas'); return; }
+  const max = Math.max(...arr);
+  const normalized = arr.map(n => max === 0 ? 0 : n / max);
+  writeOut('out10', `Notas: [${arr.join(', ')}]\nMáximo: ${max}\nNormalizadas: [${normalized.map(v=>v.toFixed(3)).join(', ')}]`);
+}
+
+/* 11/12. Clase Producto con campos privados, validaciones y formato de precio */
+class Producto {
+  #nombre;
+  #precio;
+  #stock;
+  constructor(nombre, precio, stock){
+    this.#nombre = String(nombre);
+    this.precio = precio;
+    this.stock = stock;
+  }
+  get precio(){
+    return `$${Number(this.#precio).toFixed(2)}`;
+  }
+  set precio(value){
+    const num = Number(value);
+    if(Number.isNaN(num) || num < 0) throw new Error('Precio debe ser número >= 0');
+    this.#precio = num;
+  }
+  get stock(){ return this.#stock; }
+  set stock(v){
+    const n = Number(v);
+    if(!Number.isInteger(n) || n < 0) throw new Error('Stock debe ser entero >= 0');
+    this.#stock = n;
+  }
+  get nombre(){ return this.#nombre; }
+  vender(cantidad){
+    const q = Number(cantidad);
+    if(!Number.isInteger(q) || q <= 0) throw new Error('cantidad debe ser entero > 0');
+    if(this.#stock >= q){ this.#stock -= q; return true; }
+    return false;
+  }
+  toString(){ return `${this.nombre} — Precio: ${this.precio} — Stock: ${this.stock}`; }
+}
+/* Demo y control */
+let productoDemo = null;
+function ej11_crearProducto(){
+  try{
+    const n = document.getElementById('pNombre').value || 'Producto';
+    const p = document.getElementById('pPrecio').value;
+    const s = Number(document.getElementById('pStock').value);
+    productoDemo = new Producto(n, p, s);
+    writeOut('out11', `Producto creado:\n${productoDemo.toString()}`);
+  }catch(e){
+    writeOut('out11', 'Error: ' + e.message);
+  }
+}
+function ej11_vender(){
+  if(!productoDemo){ writeOut('out11', 'Primero crea un producto'); return; }
+  try{
+    const ok = productoDemo.vender(3);
+    writeOut('out11', ok ? `Venta OK\n${productoDemo.toString()}` : `No hay suficiente stock\n${productoDemo.toString()}`);
+  }catch(e){
+    writeOut('out11','Error: '+e.message);
+  }
+}
+function ej11_setPrecioString(){
+  if(!productoDemo){ writeOut('out11','Primero crea un producto'); return; }
+  try{
+    productoDemo.precio = "200.75";
+    writeOut('out11', `Precio actualizado (setter recibido string):\n${productoDemo.toString()}`);
+  }catch(e){
+    writeOut('out11','Error: '+e.message);
+  }
+}
+
+/* 13. Figura, Cuadrado, Triangulo */
+class Figura {
+  area(){ throw new Error('area() debe implementarse'); }
+  perimetro(){ throw new Error('perimetro() debe implementarse'); }
+}
+class Cuadrado extends Figura {
+  constructor(lado){ super(); this.lado = lado; }
+  area(){ return Math.pow(this.lado, 2); }
+  perimetro(){ return 4 * this.lado; }
+}
+class Triangulo extends Figura {
+  constructor(a,b,c){ super(); this.a=a; this.b=b; this.c=c; }
+  perimetro(){ return this.a + this.b + this.c; }
+  area(){
+    const s = this.perimetro() / 2;
+    return Math.sqrt(s * (s - this.a) * (s - this.b) * (s - this.c)); // Herón
+  }
+}
+function ej13_areas(){
+  const c = new Cuadrado(5);
+  const t = new Triangulo(3,4,5);
+  writeOut('out13', `Cuadrado lado 5 — Área: ${c.area()} — Perímetro: ${c.perimetro()}\nTriángulo 3-4-5 — Área: ${t.area()} — Perímetro: ${t.perimetro()}`);
+}
+
+/* 14–15. Usuario, Cliente, Administrador */
+class Usuario {
+  constructor(nombre, email){ this.nombre = nombre; this.email = email; }
+  mostrarInfo(){ return `Usuario: ${this.nombre} — ${this.email}`; }
+}
+class Cliente extends Usuario {
+  constructor(nombre, email, nivel){ super(nombre,email); this.nivel = nivel; } // 1-5
+  mostrarInfo(){ return `Cliente: ${this.nombre} — Nivel fidelidad: ${this.nivel} — ${this.email}`; }
+}
+class Administrador extends Usuario {
+  constructor(nombre, email, permisos = []){ super(nombre,email); this.permisos = permisos; }
+  mostrarInfo(){ return `Admin: ${this.nombre} — Permisos: [${this.permisos.join(', ')}] — ${this.email}`; }
+}
+function ej14_15_demo(){
+  const lista = [
+    new Cliente('Ana', 'ana@ejemplo.com', 3),
+    new Administrador('Raul', 'raul@ejemplo.com', ['crear','editar','eliminar']),
+    new Cliente('Luis','luis@ej.com',1)
+  ];
+  const out = lista.map(u => u.mostrarInfo()).join('\n');
+  writeOut('out14', out);
+}
+
+/* 16. Empleado - Programador - ProgramadorSenior */
+class Empleado {
+  constructor(nombre, sueldoBase){ this.nombre = nombre; this.sueldoBase = sueldoBase; }
+  calcularSueldo(){ return this.sueldoBase; }
+}
+class Programador extends Empleado {
+  constructor(nombre, sueldoBase, lenguaje){ super(nombre, sueldoBase); this.lenguaje = lenguaje; }
+  calcularSueldo(){ return super.calcularSueldo() * 1.10; } // +10%
+}
+class ProgramadorSenior extends Programador {
+  calcularSueldo(){ return super.calcularSueldo() * (1 + (0.25/1.10)); }
+}
+function ej16_demo(){
+  const emp = new Empleado('Marta', 2000);
+  const p = new Programador('Juan', 2500, 'JS');
+  const s = new ProgramadorSenior('Elena', 3000, 'Java');
+  const out = [
+    `${emp.nombre} → Sueldo calculado: ${emp.calcularSueldo().toFixed(2)}`,
+    `${p.nombre} (Programador) → ${p.calcularSueldo().toFixed(2)}`,
+    `${s.nombre} (Senior) → ${s.calcularSueldo().toFixed(2)}`
+  ].join('\n');
+  writeOut('out16', out);
+}
+
+/* 17. Cuenta y subclases */
+class Cuenta {
+  #saldo;
+  constructor(saldoInicial = 0){ this.#saldo = Number(saldoInicial); }
+  depositar(monto){ if(monto <= 0) throw new Error('monto debe ser > 0'); this.#saldo += monto; }
+  retirar(monto){ if(monto <= 0) throw new Error('monto debe ser > 0'); if(this.#saldo < monto) throw new Error('Fondos insuficientes'); this.#saldo -= monto; }
+  getSaldo(){ return this.#saldo; }
+  transferirADestino(cuentaDestino, monto){
+    this.retirar(monto);
+    cuentaDestino.depositar(monto);
+  }
+}
+class CuentaAhorro extends Cuenta {
+  retirar(monto){
+    return super.retirar(monto);
+  }
+}
+class CuentaCorriente extends Cuenta {
+  constructor(saldoInicial = 0, limiteSobregiro = 500){
+    super(saldoInicial);
+    this.limite = Number(limiteSobregiro);
+  }
+  retirar(monto){
+    const saldoActual = this.getSaldo();
+    if(saldoActual - monto < -this.limite) throw new Error('Límite de sobregiro excedido');
+    if(saldoActual >= monto) return super.retirar(monto);
+    try {
+      if(saldoActual > 0){
+        super.retirar(saldoActual);
+        const restante = monto - saldoActual;
+        this._forzarSaldoNegativo(-restante);
+      } else {
+        this._forzarSaldoNegativo(-monto);
+      }
+    } catch(e){
+      if(-monto < -this.limite) throw new Error('Límite de sobregiro excedido');
+      this._forzarSaldoNegativo(-monto);
+    }
+  }
+  _forzarSaldoNegativo(cantidad){
+    if(!this.__saldoDemo) this.__saldoDemo = this.getSaldo();
+    this.__saldoDemo += cantidad;
+  }
+  getSaldoCorriente(){ return (this.__saldoDemo !== undefined) ? this.__saldoDemo : this.getSaldo(); }
+}
+function ej17_demo(){
+  const ca = new CuentaAhorro(1000);
+  ca.depositar(200);
+  try{ ca.retirar(500); }catch(e){ }
+  try { cc.retirar(350); } catch(e){}
+  const out = [
+    `CuentaAhorro saldo: ${ca.getSaldo()}`,
+    `CuentaCorriente saldo (demo): ${cc.getSaldoCorriente()} (límite: 300)`
+  ].join('\n');
+  writeOut('out17', out);
+}
+
+/* 18. Carrito (composición con Producto) */
+class Carrito {
+  constructor(){ this.items = []; }
+  agregarProducto(producto, cantidad = 1){
+    this.items.push({producto, cantidad});
+  }
+  calcularTotal(){
+    return this.items.reduce((acc, it) => acc + (Number(it.producto && it.producto.precio ? Number(String(it.producto.precio).replace(/[^0-9.-]+/g,"")) : 0) * it.cantidad), 0);
+  }
+  mostrarResumen(){
+    return this.items.map(it => `${it.producto.nombre} x${it.cantidad} — ${it.producto.precio}`).join('\n');
+  }
+}
+function ej18_demo(){
+  const p1 = new Producto('Libro', 35.5, 10);
+  const p2 = new Producto('Lapicero', 2.2, 50);
+  const carrito = new Carrito();
+  carrito.agregarProducto(p1, 2);
+  carrito.agregarProducto(p2, 5);
+  writeOut('out18', `Resumen:\n${carrito.mostrarResumen()}\nTotal aproximado: $${carrito.calcularTotal().toFixed(2)}`);
+}
+
+/* 19. Notificaciones */
+class Notificacion {
+  enviar(){ throw new Error('enviar() debe implementarse'); }
+}
+class Email extends Notificacion {
+  constructor(email, asunto, cuerpo){ super(); this.email=email; this.asunto=asunto; this.cuerpo=cuerpo; }
+  enviar(){ return `Email a ${this.email}: ${this.asunto} — ${this.cuerpo}`; }
+}
+class SMS extends Notificacion {
+  constructor(telefono, mensaje){ super(); this.telefono=telefono; this.mensaje=mensaje; }
+  enviar(){ return `SMS a ${this.telefono}: ${this.mensaje}`; }
+}
+class Push extends Notificacion {
+  constructor(usuarioId, mensaje){ super(); this.usuarioId = usuarioId; this.mensaje = mensaje; }
+  enviar(){ return `Push a usuario ${this.usuarioId}: ${this.mensaje}`; }
+}
+function procesarNotificaciones(lista){
+  return lista.map(n => n.enviar()).join('\n');
+}
+function ej19_demo(){
+  const arr = [
+    new Email('a@x.com', 'Bienvenido', 'Gracias por registrarte'),
+    new SMS('+51987654321', 'Tu código es 1234'),
+    new Push('user_42', 'Tienes una notificación')
+  ];
+  writeOut('out19', procesarNotificaciones(arr));
+}
+
+</script>
+</body>
+</html>
